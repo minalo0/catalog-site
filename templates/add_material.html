@@ -1,0 +1,44 @@
+<div class="container page-body">
+    <div class="form-page">
+        <div class="form-card">
+            <div class="form-header">
+                <h2>➕ Добавить учебный материал</h2>
+                <p>Заполните информацию о новом материале</p>
+            </div>
+            <form action="/add" method="POST" class="auth-form form-grid">
+                <div class="form-group">
+                    <label class="form-label">Название *</label>
+                    <input type="text" name="title" class="form-input" placeholder="Введите название" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Автор *</label>
+                    <input type="text" name="author" class="form-input" placeholder="ФИО автора" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Категория *</label>
+                    <input type="text" name="category" class="form-input" placeholder="Например: Математика" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Тип файла</label>
+                    <select name="file_type" class="form-input form-select">
+                        <option value="PDF">PDF</option>
+                        <option value="DOCX">DOCX</option>
+                        <option value="PPTX">PPTX</option>
+                        <option value="XLSX">XLSX</option>
+                        <option value="TXT">TXT</option>
+                        <option value="ZIP">ZIP</option>
+                        <option value="Другое">Другое</option>
+                    </select>
+                </div>
+                <div class="form-group form-group-full">
+                    <label class="form-label">Описание *</label>
+                    <textarea name="description" class="form-input form-textarea" placeholder="Подробное описание материала..." required rows="5"></textarea>
+                </div>
+                <div class="form-actions">
+                    <a href="/" class="btn btn-outline">← Назад</a>
+                    <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

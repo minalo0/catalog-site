@@ -1,0 +1,101 @@
+<div class="hero">
+    <div class="hero-bg">
+        <div class="hero-shape hero-shape-1"></div>
+        <div class="hero-shape hero-shape-2"></div>
+        <div class="hero-shape hero-shape-3"></div>
+    </div>
+    <div class="container hero-content">
+        <h1 class="hero-title">Каталог учебных материалов</h1>
+        <p class="hero-subtitle">Находите лучшие учебные материалы, конспекты и пособия</p>
+        <form class="search-form" action="/" method="GET">
+            <div class="search-input-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" name="search" value="{{.Search}}" placeholder="Поиск по названию, описанию, автору..." class="search-input">
+                {{if .Category}}<input type="hidden" name="category" value="{{.Category}}">{{end}}
+            </div>
+            <button type="submit" class="btn btn-primary">Найти</button>
+        </form>
+    </div>
+</div>
+
+<div class="container page-body">
+    
+    <aside class="sidebar">
+        <div class="sidebar-card">
+            <h3 class="sidebar-title">📂 Категории</h3>
+            <a href="/" class="sidebar-link {{if eq .Category ""}}active{{end}}">Все материалы</a>
+            {{range .Categories}}
+                <a href="/?category={{.}}&search={{$.Search}}" class="sidebar-link {{if eq $.Category .}}active{{end}}">
+                    <span class="cat-dot"></span> {{.}}
+                </a>
+            {{end}}
+        </div>
+
+        <div class="sidebar-card sidebar-stats">
+            <h3 class="sidebar-title">📊 Статистика</h3>
+            <div class="stat-item">
+                <span class="stat-number">{{len .Materials}}</span>
+                <span class="stat-label">на странице</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">{{.TotalPages}}</span>
+                <span class="stat-label">всего страниц</span>
+            </div>
+        </div>
+    </aside>
+
+    
+    <section class="content">
+        <div class="content-header">
+            <h2 class="content-title">
+                {{if .Category}}Категория: <span class="accent">{{.Category}}</span>
+                {{else}}📋 Все материалы{{end}}
+            </h2>
+            <span class="content-count">Найдено: {{.TotalPages}} стр.</span>
+        </div>
+
+        {{if .Materials}}
+            <div class="materials-grid">
+                {{range .Materials}}
+                <div class="material-card">
+                    <div class="card-top">
+                        <span class="card-type type-{{.FileType}}">{{.FileType}}</span>
+                        <span class="card-category">{{.Category}}</span>
+                    </div>
+                    <h3 class="card-title">{{.Title}}</h3>
+                    <p class="card-desc">{{trim .Description 120}}</p>
+                    <div class="card-meta">
+                        <span class="meta-author">✍️ {{.Author}}</span>
+                        <span class="meta-date">📅 {{.CreatedAt}}</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/material/{{.ID}}" class="btn btn-small btn-outline">👁️ Смотреть</a>
+                    </div>
+                </div>
+                {{end}}
+            </div>
+
+            
+            <div class="pagination">
+                {{if .HasPrev}}
+                    <a href="/?page={{sub .Page 1}}&search={{.Search}}&category={{.Category}}" class="page-link">← Назад</a>
+                {{end}}
+                {{range seq .TotalPages}}
+                    <a href="/?page={{.}}&search={{$.Search}}&category={{$.Category}}" class="page-link {{if eq . $.Page}}active{{end}}">{{.}}</a>
+                {{end}}
+                {{if .HasNext}}
+                    <a href="/?page={{add .Page 1}}&search={{.Search}}&category={{.Category}}" class="page-link">Вперёд →</a>
+                {{end}}
+            </div>
+        {{else}}
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h3>Материалы не найдены</h3>
+                <p>Попробуйте изменить параметры поиска или добавьте новый материал</p>
+                {{if $.User}}
+                    <a href="/add" class="btn btn-primary">➕ Добавить материал</a>
+                {{end}}
+            </div>
+        {{end}}
+    </section>
+</div>

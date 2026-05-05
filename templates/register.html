@@ -1,0 +1,27 @@
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-icon">✨</div>
+            <h2>Регистрация</h2>
+            <p>Создайте аккаунт для доступа</p>
+        </div>
+        <form action="/register" method="POST" class="auth-form">
+            <div class="form-group">
+                <label class="form-label">Имя пользователя</label>
+                <input type="text" name="username" class="form-input" placeholder="Придумайте логин" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Пароль</label>
+                <input type="password" name="password" class="form-input" placeholder="Минимум 4 символа" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Подтверждение пароля</label>
+                <input type="password" name="confirm" class="form-input" placeholder="Повторите пароль" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+        </form>
+        <div class="auth-footer">
+            <p>Уже есть аккаунт? <a href="/login" class="auth-link">Войти</a></p>
+        </div>
+    </div>
+</div>

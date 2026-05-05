@@ -1,0 +1,29 @@
+<div class="container page-body">
+    <div class="view-page">
+        <a href="/" class="back-link">← Вернуться в каталог</a>
+        <div class="view-card">
+            <div class="view-header">
+                <span class="view-type type-{{.Material.FileType}}">{{.Material.FileType}}</span>
+                <span class="view-category">{{.Material.Category}}</span>
+            </div>
+            <h1 class="view-title">{{.Material.Title}}</h1>
+            <div class="view-meta">
+                <span class="meta-author">✍️ {{.Material.Author}}</span>
+                <span class="meta-date">📅 {{.Material.CreatedAt}}</span>
+            </div>
+            <div class="view-divider"></div>
+            <div class="view-body">
+                <h3>Описание</h3>
+                <p>{{.Material.Description}}</p>
+            </div>
+            {{if .User}}
+            <div class="view-actions">
+                <a href="/edit/{{.Material.ID}}" class="btn btn-primary">✏️ Редактировать</a>
+                <form action="/delete/{{.Material.ID}}" method="POST" class="delete-form">
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Удалить этот материал?')">🗑️ Удалить</button>
+                </form>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</div>
